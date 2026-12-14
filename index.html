@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>G20 Miami – dataviz Radar QN</title>
+<style>
+body{margin:0;padding:24px;font-family:"Libre Franklin",Arial,sans-serif;background:#f7f8f9;color:#1a1a1a}
+h1{font-family:Newsreader,Georgia,serif;font-size:28px;margin:0 0 4px} p{color:#6b6b6b;margin:0 0 20px;font-size:14px}
+.row{display:flex;gap:24px;flex-wrap:wrap;align-items:flex-start} .box{background:#fff;border:1px solid #e3e3e3;padding:8px}
+.box span{display:block;font-size:12px;color:#6b6b6b;margin-bottom:6px}
+textarea{width:100%;max-width:1160px;height:140px;font:12px/1.4 ui-monospace,Menlo,monospace;margin-top:8px}
+button{font:600 13px Arial;padding:8px 12px;background:#1f4fd1;color:#fff;border:0;border-radius:2px;cursor:pointer;margin-top:8px}
+</style></head><body>
+<h1>G20 Miami – dataviz Radar</h1><p>Anteprima desktop e mobile e snippet da incollare nel CMS</p>
+<div class="row">
+<div class="box"><span>Desktop · 760 px</span><iframe src="foto-g20/" width="760" height="700" frameborder="0"></iframe></div>
+<div class="box"><span>Mobile · 360 px</span><iframe src="foto-g20/" width="360" height="560" frameborder="0"></iframe></div>
+</div>
+<h2 style="font-size:16px;margin:24px 0 0">Foto di famiglia del G20 di Miami</h2>
+<textarea id="s" readonly>&lt;iframe src=&quot;https://antoniodelprete10-cloud.github.io/g20-miami/foto-g20/&quot; width=&quot;100%&quot; height=&quot;700&quot; frameborder=&quot;0&quot; scrolling=&quot;no&quot; title=&quot;G20 di Miami, chi c&#x27;è nella foto di famiglia&quot;&gt;&lt;/iframe&gt;
+&lt;script&gt;
+(function(){if(window.__radarQNv2)return;window.__radarQNv2=1;var O=&quot;https://antoniodelprete10-cloud.github.io&quot;;var MQ=window.matchMedia(&quot;(prefers-color-scheme:dark)&quot;);function frames(){return Array.prototype.filter.call(document.getElementsByTagName(&quot;iframe&quot;),function(f){return(f.getAttribute(&quot;src&quot;)||&quot;&quot;).indexOf(O+&quot;/&quot;)===0;});}function theme(){var t=document.documentElement.getAttribute(&quot;data-theme&quot;);return t===&quot;dark&quot;||t===&quot;light&quot;?t:(MQ.matches?&quot;dark&quot;:&quot;light&quot;);}function bgOf(el){for(;el&amp;&amp;el.nodeType===1;el=el.parentElement){var c=getComputedStyle(el).backgroundColor;if(c&amp;&amp;c !==&quot;transparent&quot;&amp;&amp;!/rgba\([^)]*,\s*0\)$/.test(c))return c;}return null;}function send(f){try{f.contentWindow.postMessage({sentinel:&quot;radar-qn&quot;,type:&quot;theme&quot;,theme:theme(),bg:bgOf(f.parentElement)},O);}catch(e){}}function sendAll(){frames().forEach(send);}window.addEventListener(&quot;message&quot;,function(e){if(e.origin !==O)return;var d=e.data;if(!d||d.sentinel !==&quot;radar-qn&quot;||d.type !==&quot;height&quot;)return;frames().forEach(function(f){if(f.contentWindow !==e.source)return;var h=Math.ceil(+d.height);if(h &gt; 0&amp;&amp;20000 &gt; h)f.style.height=h+&quot;px&quot;;send(f);});});new MutationObserver(function(){sendAll();setTimeout(sendAll,400);}).observe(document.documentElement,{attributes:true,attributeFilter:[&quot;data-theme&quot;]});if(MQ.addEventListener)MQ.addEventListener(&quot;change&quot;,sendAll);})();
+&lt;/script&gt;</textarea><br><button onclick="var t=document.getElementById('s');t.select();navigator.clipboard?navigator.clipboard.writeText(t.value):document.execCommand('copy');this.textContent='Copiato'">Copia</button>
+</body></html>

@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>G20 di Miami, chi c'è nella foto di famiglia</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,400;6..72,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/radar.css">
+<style>
+  .ph { position: relative; margin: 24px 0 0; line-height: 0; user-select: none; -webkit-user-select: none; }
+  .ph img.photo { width: 100%; height: auto; display: block; border-radius: 2px; }
+  .ph.is-edit { cursor: crosshair; }
+
+  /* modalità redazione: il numero sta sopra la testa, il volto resta scoperto */
+  .pin {
+    position: absolute; padding: 0; margin: 0; border: 0; background: transparent; cursor: pointer;
+    transform: translate(-50%, -100%); line-height: 0;
+  }
+  .pin .n {
+    display: inline-block; font: 600 11px/1 var(--sans); color: #fff; background: rgba(20,20,22,.72);
+    padding: 3px 5px; border-radius: 2px; white-space: nowrap;
+  }
+  .pin .n::after {   /* trattino che scende verso la testa */
+    content: ""; position: absolute; left: 50%; bottom: -5px; width: 1px; height: 5px; background: rgba(255,255,255,.8);
+  }
+  .pin.is-done .n { background: var(--blue); }
+  .pin:hover .n, .pin.is-on .n { background: #fff; color: #111; }
+  .pin:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+
+  /* prolungamento del tappeto rosso sotto la foto: qui si apre l'etichetta */
+  .carpet {
+    position: relative; height: 104px; margin-top: 3px; border-radius: 2px;
+    background:
+      linear-gradient(180deg, rgba(0,0,0,0) 0%, rgba(90,0,0,.22) 100%),
+      linear-gradient(90deg, rgb(247,98,103) 0%, rgb(236,79,83) 50%, rgb(232,71,76) 100%);
+  }
+  .carpet__hint {
+    position: absolute; left: 0; right: 0; top: 50%; transform: translateY(-50%);
+    text-align: center; font: 500 13px/1.3 var(--sans); color: rgba(255,255,255,.92);
+    text-shadow: 0 1px 2px rgba(0,0,0,.3); transition: opacity 160ms ease; padding: 0 12px;
+  }
+  .ph.has-on .carpet__hint { opacity: 0; }
+
+  /* cerchio, filo e velo: un solo svg sopra foto e tappeto */
+  .fx { position: absolute; left: 0; top: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; }
+  .fx .veil { fill: rgba(10,10,12,.38); fill-rule: evenodd; opacity: 0; transition: opacity 160ms ease; }
+  .fx .ring { fill: none; stroke: #fff; stroke-width: 2.5; filter: drop-shadow(0 0 2px rgba(0,0,0,.45)); }
+  .fx .wire { stroke: #fff; stroke-width: 1; filter: drop-shadow(0 0 1.5px rgba(0,0,0,.5)); }
+  .fx .knot { fill: #fff; }
+  .ph.has-on .fx .veil { opacity: 1; }
+
+  /* zone sensibili invisibili sui volti: niente segni sopra le persone */
+  .hot { position: absolute; border-radius: 50%; pointer-events: none; padding: 0; border: 0; background: transparent; cursor: pointer; transform: translate(-50%, -50%); }
+  .hot:focus-visible { outline: 2px solid #fff; outline-offset: 0; }
+
+  /* etichetta sul tappeto, testo bianco */
+  .card {
+    position: absolute; left: 0; bottom: 12px; z-index: 5; max-width: 300px;
+    color: #fff; line-height: 1.3; text-shadow: 0 1px 2px rgba(0,0,0,.35);
+    opacity: 0; pointer-events: none; transition: opacity 140ms ease;
+  }
+  .card.is-on { opacity: 1; }
+  .card__c { display: flex; white-space: nowrap; align-items: center; gap: 7px; font-size: 11px; font-weight: 600; letter-spacing: .07em; text-transform: uppercase; }
+  .card__c .dot { opacity: .7; }
+  .flag { width: 22px; height: 16.5px; flex: none; border-radius: 1px; box-shadow: 0 0 0 1px rgba(255,255,255,.55); object-fit: cover; }
+  .card__n { font-family: var(--serif); font-size: 22px; font-weight: 700; line-height: 1.05; margin: 4px 0 2px; }
+  .card__r { font-size: 13px; }
+  @media (max-width: 519px) {
+    .carpet { height: 120px; }
+    .card { max-width: 250px; }
+    .card__c { font-size: 10.5px; }
+    .card__n { font-size: 19px; }
+    .card__r { font-size: 12px; }
+  }
+
+  /* elenco sotto la foto */
+  .list-h { font-size: 14px; font-weight: 600; margin: 22px 0 8px; }
+  .list { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 2px 16px; margin: 0; padding: 0; list-style: none; }
+  .list .flag { box-shadow: 0 0 0 1px rgba(0,0,0,.12); }
+  .list button {
+    display: flex; align-items: center; gap: 8px; width: 100%; padding: 6px 4px; margin: 0;
+    background: none; border: 0; border-bottom: 1px solid var(--rule); color: var(--ink);
+    font: 500 13px/1.25 var(--sans); text-align: left; cursor: pointer; transition: opacity 180ms ease;
+  }
+  .list button:hover, .list button.is-on { color: var(--blue); }
+  .list button.is-dimmed { opacity: .45; }
+  .list button.is-missing { color: var(--ink-2); cursor: default; }
+
+  /* barra di redazione */
+  .ed { margin: 16px 0 0; padding: 10px 12px; border: 1px dashed var(--grey-4); font-size: 13px; line-height: 1.45; color: var(--ink); }
+  .ed p { margin: 0 0 8px; }
+  .ed .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .ed button, .pick select, .pick button {
+    font: 600 12px/1 var(--sans); padding: 7px 10px; border-radius: 2px; cursor: pointer;
+    border: 1px solid var(--blue); background: var(--blue); color: #fff;
+  }
+  .ed button.ghost, .pick button.ghost { background: transparent; color: var(--blue); }
+  .ed .count { margin-left: auto; color: var(--ink-2); font-variant-numeric: tabular-nums; }
+  .ed textarea { width: 100%; height: 110px; margin-top: 8px; font: 12px/1.4 ui-monospace, Menlo, monospace; color: var(--ink); background: var(--tip-bg); border: 1px solid var(--rule); display: none; }
+  .pick {
+    position: absolute; z-index: 6; width: 250px; padding: 10px; line-height: 1.3;
+    background: var(--tip-bg); border: 1px solid var(--rule); box-shadow: 0 2px 10px rgba(0,0,0,.15);
+    font-size: 13px; color: var(--ink); display: none; cursor: default;
+  }
+  .pick.is-on { display: block; }
+  .pick select { width: 100%; background: var(--tip-bg); color: var(--ink); border-color: var(--rule); font-weight: 500; padding: 7px 6px; margin: 6px 0 8px; }
+  .pick .row { display: flex; gap: 6px; }
+</style>
+</head>
+<body>
+<main class="radar">
+  <header>
+    <h1 class="r-title">G20 di Miami, chi c'è nella foto di famiglia</h1>
+    <p class="r-sub" id="sub">Passa il mouse o tocca i volti</p>
+  </header>
+
+  <div class="ed" id="ed" hidden>
+    <p><b>Modalità redazione, la vede solo chi prepara la dataviz.</b> Clicca il numero sopra un leader e scegli il suo nome: il cerchio mostra a quale volto si riferisce. I numeri spariscono nella versione per i lettori, dove compaiono solo il cerchio e l'etichetta sul tappeto</p>
+    <div class="row">
+      <button type="button" id="btnView">Vedi come apparirà</button>
+      <button type="button" class="ghost" id="btnCsv">Copia posizioni (CSV)</button>
+      <button type="button" class="ghost" id="btnReset">Azzera</button>
+      <span class="count" id="count"></span>
+    </div>
+    <textarea id="csvOut" readonly aria-label="Posizioni in formato CSV"></textarea>
+  </div>
+
+  <figure class="ph" id="ph" style="margin-left:0;margin-right:0">
+    <img class="photo" id="photo" src="../data/g20-miami-2026.jpg" width="1800" height="1013"
+      alt="Foto di famiglia dei leader del G20 sulla scalinata del Trump National Doral di Miami, 14 dicembre 2026">
+    <div class="carpet" id="carpet"><div class="carpet__hint">Passa il mouse sui volti dei leader, o toccali</div></div>
+    <svg class="fx" id="fx" aria-hidden="true"></svg>
+    <div class="card" id="card" role="status" aria-live="polite"></div>
+    <div class="pick" id="pick"></div>
+  </figure>
+
+
+  <footer class="r-foot">
+    <span></span>
+    <span>Elaborazione Radar – QN</span>
+  </footer>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/d3@7"></script>
+<script src="../assets/radar.js"></script>
+<script>
+(function () {
+  "use strict";
+  var R = window.Radar;
+  var IMG_W = 2576, IMG_H = 1450;          // coordinate dei punti: pixel della foto originale Reuters
+  var REF = new Date(2026, 11, 14);        // data della foto, per calcolare l'età
+  // bandiere piatte disegnate per la dataviz (nessuna risorsa esterna)
+  var FLAGS = {"it": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 18\" preserveAspectRatio=\"none\"><rect width=\"8\" height=\"18\" fill=\"#009246\"/><rect x=\"8\" width=\"8\" height=\"18\" fill=\"#fff\"/><rect x=\"16\" width=\"8\" height=\"18\" fill=\"#ce2b37\"/></svg>", "fr": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 18\" preserveAspectRatio=\"none\"><rect width=\"8\" height=\"18\" fill=\"#002395\"/><rect x=\"8\" width=\"8\" height=\"18\" fill=\"#fff\"/><rect x=\"16\" width=\"8\" height=\"18\" fill=\"#ed2939\"/></svg>", "ie": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 18\" preserveAspectRatio=\"none\"><rect width=\"8\" height=\"18\" fill=\"#169b62\"/><rect x=\"8\" width=\"8\" height=\"18\" fill=\"#fff\"/><rect x=\"16\" width=\"8\" height=\"18\" fill=\"#ff883e\"/></svg>", "ng": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 18\" preserveAspectRatio=\"none\"><rect width=\"8\" height=\"18\" fill=\"#008751\"/><rect x=\"8\" width=\"8\" height=\"18\" fill=\"#fff\"/><rect x=\"16\" width=\"8\" height=\"18\" fill=\"#008751\"/></svg>", "mx": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 18\" preserveAspectRatio=\"none\"><rect width=\"8\" height=\"18\" fill=\"#006847\"/><rect x=\"8\" width=\"8\" height=\"18\" fill=\"#fff\"/><rect x=\"16\" width=\"8\" height=\"18\" fill=\"#ce1126\"/><path d=\"M9.8,11.3Q12,13.4 14.2,11.3\" stroke=\"#3a7d2c\" stroke-width=\".55\" fill=\"none\"/><path d=\"M11.3,12L11.7,10.5L12.4,10.6L12.7,12Z\" fill=\"#3a7d2c\"/><path d=\"M10.2,8.7L11.3,6.4L12,7.6L12.7,6.4L13.8,8.7L12.9,9.1L12.5,10.6L11.5,10.6L11.1,9.1Z\" fill=\"#7a4a1d\"/><path d=\"M12.6,7.3L13.4,7.1L12.9,7.7Z\" fill=\"#c8a24a\"/></svg>", "de": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 18\" preserveAspectRatio=\"none\"><rect width=\"24\" height=\"6\" fill=\"#000\"/><rect y=\"6\" width=\"24\" height=\"6\" fill=\"#dd0000\"/><rect y=\"12\" width=\"24\" height=\"6\" fill=\"#ffce00\"/></svg>", "nl": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 18\" preserveAspectRatio=\"none\"><rect width=\"24\" height=\"6\" fill=\"#ae1c28\"/><rect y=\"6\" width=\"24\" height=\"6\" fill=\"#fff\"/><rect y=\"12\" width=\"24\" height=\"6\" fill=\"#21468b\"/></svg>", "am": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 18\" preserveAspectRatio=\"none\"><rect width=\"24\" height=\"6\" fill=\"#d90012\"/><rect y=\"6\" width=\"24\" height=\"6\" fill=\"#0033a0\"/><rect y=\"12\" width=\"24\" height=\"6\" fill=\"#f2a800\"/></svg>", "id": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 18\" preserveAspectRatio=\"none\"><rect width=\"24\" height=\"9\" fill=\"#ce1126\"/><rect y=\"9\" width=\"24\" height=\"9\" fill=\"#fff\"/></svg>", "pl": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 18\" preserveAspectRatio=\"none\"><rect width=\"24\" height=\"9\" fill=\"#fff\"/><rect y=\"9\" width=\"24\" height=\"9\" fill=\"#dc143c\"/></svg>", "jp": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 18\" preserveAspectRatio=\"none\"><rect width=\"24\" height=\"18\" fill=\"#fff\"/><circle cx=\"12\" cy=\"9\" r=\"5.4\" fill=\"#bc002d\"/></svg>", "tr": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 18\" preserveAspectRatio=\"none\"><rect width=\"24\" height=\"18\" fill=\"#e30a17\"/><circle cx=\"9\" cy=\"9\" r=\"4.5\" fill=\"#fff\"/><circle cx=\"10.15\" cy=\"9\" r=\"3.6\" fill=\"#e30a17\"/><polygon points=\"12.20,9.00 13.55,8.53 13.58,7.10 14.45,8.24 15.82,7.82 15.00,9.00 15.82,10.18 14.45,9.76 13.58,10.90 13.55,9.47\" fill=\"#fff\"/></svg>", "cn": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 18\" preserveAspectRatio=\"none\"><rect width=\"24\" height=\"18\" fill=\"#de2910\"/><polygon points=\"4.000,1.800 4.603,3.670 6.568,3.666 4.976,4.817 5.587,6.684 4.000,5.526 2.413,6.684 3.024,4.817 1.432,3.666 3.397,3.670\" fill=\"#ffde00\"/><polygon points=\"7.254,2.304 7.658,1.788 7.291,1.246 7.906,1.471 8.308,0.954 8.283,1.609 8.899,1.831 8.270,2.010 8.248,2.665 7.883,2.121\" fill=\"#ffde00\"/><polygon points=\"8.711,3.743 9.295,3.445 9.190,2.799 9.653,3.262 10.235,2.962 9.938,3.546 10.403,4.007 9.756,3.904 9.461,4.489 9.359,3.842\" fill=\"#ffde00\"/><polygon points=\"8.743,6.025 9.398,6.024 9.597,5.400 9.800,6.023 10.455,6.019 9.926,6.405 10.131,7.026 9.601,6.642 9.073,7.030 9.275,6.407\" fill=\"#ffde00\"/><polygon points=\"7.331,7.498 7.929,7.765 8.366,7.278 8.296,7.929 8.895,8.194 8.254,8.329 8.187,8.980 7.861,8.412 7.221,8.550 7.660,8.064\" fill=\"#ffde00\"/></svg>", "vn": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 18\" preserveAspectRatio=\"none\"><rect width=\"24\" height=\"18\" fill=\"#da251d\"/><polygon points=\"12.00,3.80 13.32,7.59 17.33,7.67 14.13,10.09 15.29,13.93 12.00,11.64 8.71,13.93 9.87,10.09 6.67,7.67 10.68,7.59\" fill=\"#ffcd00\"/></svg>", "fi": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 18\" preserveAspectRatio=\"none\"><rect width=\"24\" height=\"18\" fill=\"#fff\"/><rect x=\"6.5\" width=\"4.6\" height=\"18\" fill=\"#002f6c\"/><rect y=\"6.7\" width=\"24\" height=\"4.6\" fill=\"#002f6c\"/></svg>", "no": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 18\" preserveAspectRatio=\"none\"><rect width=\"24\" height=\"18\" fill=\"#ba0c2f\"/><rect x=\"6\" width=\"5.6\" height=\"18\" fill=\"#fff\"/><rect y=\"6.2\" width=\"24\" height=\"5.6\" fill=\"#fff\"/><rect x=\"7.5\" width=\"2.6\" height=\"18\" fill=\"#00205b\"/><rect y=\"7.7\" width=\"24\" height=\"2.6\" fill=\"#00205b\"/></svg>", "gb": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 18\" preserveAspectRatio=\"none\"><svg width=\"24\" height=\"18\" viewBox=\"0 0 60 30\" preserveAspectRatio=\"none\"><defs><clipPath id=\"t\"><path d=\"M30,15h30v15zv15h-30zh-30v-15zv-15h30z\"/></clipPath></defs><rect width=\"60\" height=\"30\" fill=\"#012169\"/><path d=\"M0,0L60,30M60,0L0,30\" stroke=\"#fff\" stroke-width=\"6\"/><path d=\"M0,0L60,30M60,0L0,30\" clip-path=\"url(#t)\" stroke=\"#c8102e\" stroke-width=\"4\"/><path d=\"M30,0V30M0,15H60\" stroke=\"#fff\" stroke-width=\"10\"/><path d=\"M30,0V30M0,15H60\" stroke=\"#c8102e\" stroke-width=\"6\"/></svg></svg>", "us": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 18\" preserveAspectRatio=\"none\"><rect y=\"0.000\" width=\"24\" height=\"1.385\" fill=\"#b22234\"/><rect y=\"1.385\" width=\"24\" height=\"1.385\" fill=\"#fff\"/><rect y=\"2.769\" width=\"24\" height=\"1.385\" fill=\"#b22234\"/><rect y=\"4.154\" width=\"24\" height=\"1.385\" fill=\"#fff\"/><rect y=\"5.538\" width=\"24\" height=\"1.385\" fill=\"#b22234\"/><rect y=\"6.923\" width=\"24\" height=\"1.385\" fill=\"#fff\"/><rect y=\"8.308\" width=\"24\" height=\"1.385\" fill=\"#b22234\"/><rect y=\"9.692\" width=\"24\" height=\"1.385\" fill=\"#fff\"/><rect y=\"11.077\" width=\"24\" height=\"1.385\" fill=\"#b22234\"/><rect y=\"12.462\" width=\"24\" height=\"1.385\" fill=\"#fff\"/><rect y=\"13.846\" width=\"24\" height=\"1.385\" fill=\"#b22234\"/><rect y=\"15.231\" width=\"24\" height=\"1.385\" fill=\"#fff\"/><rect y=\"16.615\" width=\"24\" height=\"1.385\" fill=\"#b22234\"/><rect width=\"9.6\" height=\"9.692\" fill=\"#3c3b6e\"/><polygon points=\"0.800,0.609 0.885,0.853 1.142,0.858 0.937,1.014 1.012,1.260 0.800,1.113 0.588,1.260 0.663,1.014 0.458,0.858 0.715,0.853\" fill=\"#fff\"/><polygon points=\"2.400,0.609 2.485,0.853 2.742,0.858 2.537,1.014 2.612,1.260 2.400,1.113 2.188,1.260 2.263,1.014 2.058,0.858 2.315,0.853\" fill=\"#fff\"/><polygon points=\"4.000,0.609 4.085,0.853 4.342,0.858 4.137,1.014 4.212,1.260 4.000,1.113 3.788,1.260 3.863,1.014 3.658,0.858 3.915,0.853\" fill=\"#fff\"/><polygon points=\"5.600,0.609 5.685,0.853 5.942,0.858 5.737,1.014 5.812,1.260 5.600,1.113 5.388,1.260 5.463,1.014 5.258,0.858 5.515,0.853\" fill=\"#fff\"/><polygon points=\"7.200,0.609 7.285,0.853 7.542,0.858 7.337,1.014 7.412,1.260 7.200,1.113 6.988,1.260 7.063,1.014 6.858,0.858 7.115,0.853\" fill=\"#fff\"/><polygon points=\"8.800,0.609 8.885,0.853 9.142,0.858 8.937,1.014 9.012,1.260 8.800,1.113 8.588,1.260 8.663,1.014 8.458,0.858 8.715,0.853\" fill=\"#fff\"/><polygon points=\"1.600,1.578 1.685,1.822 1.942,1.827 1.737,1.983 1.812,2.230 1.600,2.082 1.388,2.230 1.463,1.983 1.258,1.827 1.515,1.822\" fill=\"#fff\"/><polygon points=\"3.200,1.578 3.285,1.822 3.542,1.827 3.337,1.983 3.412,2.230 3.200,2.082 2.988,2.230 3.063,1.983 2.858,1.827 3.115,1.822\" fill=\"#fff\"/><polygon points=\"4.800,1.578 4.885,1.822 5.142,1.827 4.937,1.983 5.012,2.230 4.800,2.082 4.588,2.230 4.663,1.983 4.458,1.827 4.715,1.822\" fill=\"#fff\"/><polygon points=\"6.400,1.578 6.485,1.822 6.742,1.827 6.537,1.983 6.612,2.230 6.400,2.082 6.188,2.230 6.263,1.983 6.058,1.827 6.315,1.822\" fill=\"#fff\"/><polygon points=\"8.000,1.578 8.085,1.822 8.342,1.827 8.137,1.983 8.212,2.230 8.000,2.082 7.788,2.230 7.863,1.983 7.658,1.827 7.915,1.822\" fill=\"#fff\"/><polygon points=\"0.800,2.548 0.885,2.791 1.142,2.796 0.937,2.952 1.012,3.199 0.800,3.052 0.588,3.199 0.663,2.952 0.458,2.796 0.715,2.791\" fill=\"#fff\"/><polygon points=\"2.400,2.548 2.485,2.791 2.742,2.796 2.537,2.952 2.612,3.199 2.400,3.052 2.188,3.199 2.263,2.952 2.058,2.796 2.315,2.791\" fill=\"#fff\"/><polygon points=\"4.000,2.548 4.085,2.791 4.342,2.796 4.137,2.952 4.212,3.199 4.000,3.052 3.788,3.199 3.863,2.952 3.658,2.796 3.915,2.791\" fill=\"#fff\"/><polygon points=\"5.600,2.548 5.685,2.791 5.942,2.796 5.737,2.952 5.812,3.199 5.600,3.052 5.388,3.199 5.463,2.952 5.258,2.796 5.515,2.791\" fill=\"#fff\"/><polygon points=\"7.200,2.548 7.285,2.791 7.542,2.796 7.337,2.952 7.412,3.199 7.200,3.052 6.988,3.199 7.063,2.952 6.858,2.796 7.115,2.791\" fill=\"#fff\"/><polygon points=\"8.800,2.548 8.885,2.791 9.142,2.796 8.937,2.952 9.012,3.199 8.800,3.052 8.588,3.199 8.663,2.952 8.458,2.796 8.715,2.791\" fill=\"#fff\"/><polygon points=\"1.600,3.517 1.685,3.760 1.942,3.766 1.737,3.921 1.812,4.168 1.600,4.021 1.388,4.168 1.463,3.921 1.258,3.766 1.515,3.760\" fill=\"#fff\"/><polygon points=\"3.200,3.517 3.285,3.760 3.542,3.766 3.337,3.921 3.412,4.168 3.200,4.021 2.988,4.168 3.063,3.921 2.858,3.766 3.115,3.760\" fill=\"#fff\"/><polygon points=\"4.800,3.517 4.885,3.760 5.142,3.766 4.937,3.921 5.012,4.168 4.800,4.021 4.588,4.168 4.663,3.921 4.458,3.766 4.715,3.760\" fill=\"#fff\"/><polygon points=\"6.400,3.517 6.485,3.760 6.742,3.766 6.537,3.921 6.612,4.168 6.400,4.021 6.188,4.168 6.263,3.921 6.058,3.766 6.315,3.760\" fill=\"#fff\"/><polygon points=\"8.000,3.517 8.085,3.760 8.342,3.766 8.137,3.921 8.212,4.168 8.000,4.021 7.788,4.168 7.863,3.921 7.658,3.766 7.915,3.760\" fill=\"#fff\"/><polygon points=\"0.800,4.486 0.885,4.730 1.142,4.735 0.937,4.891 1.012,5.137 0.800,4.990 0.588,5.137 0.663,4.891 0.458,4.735 0.715,4.730\" fill=\"#fff\"/><polygon points=\"2.400,4.486 2.485,4.730 2.742,4.735 2.537,4.891 2.612,5.137 2.400,4.990 2.188,5.137 2.263,4.891 2.058,4.735 2.315,4.730\" fill=\"#fff\"/><polygon points=\"4.000,4.486 4.085,4.730 4.342,4.735 4.137,4.891 4.212,5.137 4.000,4.990 3.788,5.137 3.863,4.891 3.658,4.735 3.915,4.730\" fill=\"#fff\"/><polygon points=\"5.600,4.486 5.685,4.730 5.942,4.735 5.737,4.891 5.812,5.137 5.600,4.990 5.388,5.137 5.463,4.891 5.258,4.735 5.515,4.730\" fill=\"#fff\"/><polygon points=\"7.200,4.486 7.285,4.730 7.542,4.735 7.337,4.891 7.412,5.137 7.200,4.990 6.988,5.137 7.063,4.891 6.858,4.735 7.115,4.730\" fill=\"#fff\"/><polygon points=\"8.800,4.486 8.885,4.730 9.142,4.735 8.937,4.891 9.012,5.137 8.800,4.990 8.588,5.137 8.663,4.891 8.458,4.735 8.715,4.730\" fill=\"#fff\"/><polygon points=\"1.600,5.455 1.685,5.699 1.942,5.704 1.737,5.860 1.812,6.107 1.600,5.959 1.388,6.107 1.463,5.860 1.258,5.704 1.515,5.699\" fill=\"#fff\"/><polygon points=\"3.200,5.455 3.285,5.699 3.542,5.704 3.337,5.860 3.412,6.107 3.200,5.959 2.988,6.107 3.063,5.860 2.858,5.704 3.115,5.699\" fill=\"#fff\"/><polygon points=\"4.800,5.455 4.885,5.699 5.142,5.704 4.937,5.860 5.012,6.107 4.800,5.959 4.588,6.107 4.663,5.860 4.458,5.704 4.715,5.699\" fill=\"#fff\"/><polygon points=\"6.400,5.455 6.485,5.699 6.742,5.704 6.537,5.860 6.612,6.107 6.400,5.959 6.188,6.107 6.263,5.860 6.058,5.704 6.315,5.699\" fill=\"#fff\"/><polygon points=\"8.000,5.455 8.085,5.699 8.342,5.704 8.137,5.860 8.212,6.107 8.000,5.959 7.788,6.107 7.863,5.860 7.658,5.704 7.915,5.699\" fill=\"#fff\"/><polygon points=\"0.800,6.425 0.885,6.668 1.142,6.673 0.937,6.829 1.012,7.076 0.800,6.929 0.588,7.076 0.663,6.829 0.458,6.673 0.715,6.668\" fill=\"#fff\"/><polygon points=\"2.400,6.425 2.485,6.668 2.742,6.673 2.537,6.829 2.612,7.076 2.400,6.929 2.188,7.076 2.263,6.829 2.058,6.673 2.315,6.668\" fill=\"#fff\"/><polygon points=\"4.000,6.425 4.085,6.668 4.342,6.673 4.137,6.829 4.212,7.076 4.000,6.929 3.788,7.076 3.863,6.829 3.658,6.673 3.915,6.668\" fill=\"#fff\"/><polygon points=\"5.600,6.425 5.685,6.668 5.942,6.673 5.737,6.829 5.812,7.076 5.600,6.929 5.388,7.076 5.463,6.829 5.258,6.673 5.515,6.668\" fill=\"#fff\"/><polygon points=\"7.200,6.425 7.285,6.668 7.542,6.673 7.337,6.829 7.412,7.076 7.200,6.929 6.988,7.076 7.063,6.829 6.858,6.673 7.115,6.668\" fill=\"#fff\"/><polygon points=\"8.800,6.425 8.885,6.668 9.142,6.673 8.937,6.829 9.012,7.076 8.800,6.929 8.588,7.076 8.663,6.829 8.458,6.673 8.715,6.668\" fill=\"#fff\"/><polygon points=\"1.600,7.394 1.685,7.637 1.942,7.643 1.737,7.798 1.812,8.045 1.600,7.898 1.388,8.045 1.463,7.798 1.258,7.643 1.515,7.637\" fill=\"#fff\"/><polygon points=\"3.200,7.394 3.285,7.637 3.542,7.643 3.337,7.798 3.412,8.045 3.200,7.898 2.988,8.045 3.063,7.798 2.858,7.643 3.115,7.637\" fill=\"#fff\"/><polygon points=\"4.800,7.394 4.885,7.637 5.142,7.643 4.937,7.798 5.012,8.045 4.800,7.898 4.588,8.045 4.663,7.798 4.458,7.643 4.715,7.637\" fill=\"#fff\"/><polygon points=\"6.400,7.394 6.485,7.637 6.742,7.643 6.537,7.798 6.612,8.045 6.400,7.898 6.188,8.045 6.263,7.798 6.058,7.643 6.315,7.637\" fill=\"#fff\"/><polygon points=\"8.000,7.394 8.085,7.637 8.342,7.643 8.137,7.798 8.212,8.045 8.000,7.898 7.788,8.045 7.863,7.798 7.658,7.643 7.915,7.637\" fill=\"#fff\"/><polygon points=\"0.800,8.363 0.885,8.607 1.142,8.612 0.937,8.768 1.012,9.014 0.800,8.867 0.588,9.014 0.663,8.768 0.458,8.612 0.715,8.607\" fill=\"#fff\"/><polygon points=\"2.400,8.363 2.485,8.607 2.742,8.612 2.537,8.768 2.612,9.014 2.400,8.867 2.188,9.014 2.263,8.768 2.058,8.612 2.315,8.607\" fill=\"#fff\"/><polygon points=\"4.000,8.363 4.085,8.607 4.342,8.612 4.137,8.768 4.212,9.014 4.000,8.867 3.788,9.014 3.863,8.768 3.658,8.612 3.915,8.607\" fill=\"#fff\"/><polygon points=\"5.600,8.363 5.685,8.607 5.942,8.612 5.737,8.768 5.812,9.014 5.600,8.867 5.388,9.014 5.463,8.768 5.258,8.612 5.515,8.607\" fill=\"#fff\"/><polygon points=\"7.200,8.363 7.285,8.607 7.542,8.612 7.337,8.768 7.412,9.014 7.200,8.867 6.988,9.014 7.063,8.768 6.858,8.612 7.115,8.607\" fill=\"#fff\"/><polygon points=\"8.800,8.363 8.885,8.607 9.142,8.612 8.937,8.768 9.012,9.014 8.800,8.867 8.588,9.014 8.663,8.768 8.458,8.612 8.715,8.607\" fill=\"#fff\"/></svg>", "eu": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 18\" preserveAspectRatio=\"none\"><rect width=\"24\" height=\"18\" fill=\"#003399\"/><polygon points=\"12.00,2.55 12.20,3.12 12.81,3.14 12.32,3.51 12.50,4.09 12.00,3.74 11.50,4.09 11.68,3.51 11.19,3.14 11.80,3.12\" fill=\"#ffcc00\"/><polygon points=\"14.80,3.30 15.00,3.88 15.61,3.89 15.12,4.26 15.30,4.84 14.80,4.49 14.30,4.84 14.48,4.26 13.99,3.89 14.60,3.88\" fill=\"#ffcc00\"/><polygon points=\"16.85,5.35 17.05,5.92 17.66,5.94 17.17,6.31 17.35,6.89 16.85,6.54 16.35,6.89 16.53,6.31 16.04,5.94 16.65,5.92\" fill=\"#ffcc00\"/><polygon points=\"17.60,8.15 17.80,8.72 18.41,8.74 17.92,9.11 18.10,9.69 17.60,9.34 17.10,9.69 17.28,9.11 16.79,8.74 17.40,8.72\" fill=\"#ffcc00\"/><polygon points=\"16.85,10.95 17.05,11.52 17.66,11.54 17.17,11.91 17.35,12.49 16.85,12.14 16.35,12.49 16.53,11.91 16.04,11.54 16.65,11.52\" fill=\"#ffcc00\"/><polygon points=\"14.80,13.00 15.00,13.57 15.61,13.59 15.12,13.95 15.30,14.54 14.80,14.19 14.30,14.54 14.48,13.95 13.99,13.59 14.60,13.57\" fill=\"#ffcc00\"/><polygon points=\"12.00,13.75 12.20,14.32 12.81,14.34 12.32,14.71 12.50,15.29 12.00,14.94 11.50,15.29 11.68,14.71 11.19,14.34 11.80,14.32\" fill=\"#ffcc00\"/><polygon points=\"9.20,13.00 9.40,13.57 10.01,13.59 9.52,13.95 9.70,14.54 9.20,14.19 8.70,14.54 8.88,13.95 8.39,13.59 9.00,13.57\" fill=\"#ffcc00\"/><polygon points=\"7.15,10.95 7.35,11.52 7.96,11.54 7.47,11.91 7.65,12.49 7.15,12.14 6.65,12.49 6.83,11.91 6.34,11.54 6.95,11.52\" fill=\"#ffcc00\"/><polygon points=\"6.40,8.15 6.60,8.72 7.21,8.74 6.72,9.11 6.90,9.69 6.40,9.34 5.90,9.69 6.08,9.11 5.59,8.74 6.20,8.72\" fill=\"#ffcc00\"/><polygon points=\"7.15,5.35 7.35,5.92 7.96,5.94 7.47,6.31 7.65,6.89 7.15,6.54 6.65,6.89 6.83,6.31 6.34,5.94 6.95,5.92\" fill=\"#ffcc00\"/><polygon points=\"9.20,3.30 9.40,3.88 10.01,3.89 9.52,4.26 9.70,4.84 9.20,4.49 8.70,4.84 8.88,4.26 8.39,3.89 9.00,3.88\" fill=\"#ffcc00\"/></svg>", "au": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 18\" preserveAspectRatio=\"none\"><rect width=\"24\" height=\"18\" fill=\"#012169\"/><svg width=\"12\" height=\"9\" viewBox=\"0 0 60 30\" preserveAspectRatio=\"none\"><defs><clipPath id=\"ta\"><path d=\"M30,15h30v15zv15h-30zh-30v-15zv-15h30z\"/></clipPath></defs><rect width=\"60\" height=\"30\" fill=\"#012169\"/><path d=\"M0,0L60,30M60,0L0,30\" stroke=\"#fff\" stroke-width=\"6\"/><path d=\"M0,0L60,30M60,0L0,30\" clip-path=\"url(#ta)\" stroke=\"#c8102e\" stroke-width=\"4\"/><path d=\"M30,0V30M0,15H60\" stroke=\"#fff\" stroke-width=\"10\"/><path d=\"M30,0V30M0,15H60\" stroke=\"#c8102e\" stroke-width=\"6\"/></svg><polygon points=\"6.000,11.400 6.410,12.649 7.642,12.191 6.921,13.290 8.047,13.967 6.739,14.089 6.911,15.392 6.000,14.445 5.089,15.392 5.261,14.089 3.953,13.967 5.079,13.290 4.358,12.191 5.590,12.649\" fill=\"#fff\"/><polygon points=\"18.000,14.150 18.205,14.774 18.821,14.545 18.461,15.095 19.024,15.434 18.369,15.495 18.456,16.146 18.000,15.672 17.544,16.146 17.631,15.495 16.976,15.434 17.539,15.095 17.179,14.545 17.795,14.774\" fill=\"#fff\"/><polygon points=\"15.200,7.250 15.405,7.874 16.021,7.645 15.661,8.195 16.224,8.534 15.569,8.595 15.656,9.246 15.200,8.773 14.744,9.246 14.831,8.595 14.176,8.534 14.739,8.195 14.379,7.645 14.995,7.874\" fill=\"#fff\"/><polygon points=\"18.000,1.850 18.205,2.474 18.821,2.245 18.461,2.795 19.024,3.134 18.369,3.195 18.456,3.846 18.000,3.373 17.544,3.846 17.631,3.195 16.976,3.134 17.539,2.795 17.179,2.245 17.795,2.474\" fill=\"#fff\"/><polygon points=\"20.600,5.850 20.805,6.474 21.421,6.245 21.061,6.795 21.624,7.134 20.969,7.195 21.056,7.846 20.600,7.373 20.144,7.846 20.231,7.195 19.576,7.134 20.139,6.795 19.779,6.245 20.395,6.474\" fill=\"#fff\"/><polygon points=\"19.400,9.400 19.541,9.806 19.971,9.815 19.628,10.074 19.753,10.485 19.400,10.240 19.047,10.485 19.172,10.074 18.829,9.815 19.259,9.806\" fill=\"#fff\"/></svg>", "ca": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 18\" preserveAspectRatio=\"none\"><rect width=\"24\" height=\"18\" fill=\"#fff\"/><rect width=\"6\" height=\"18\" fill=\"#d80621\"/><rect x=\"18\" width=\"6\" height=\"18\" fill=\"#d80621\"/><path d=\"M12,3.2L12.9,5.1L14.1,4.6L13.7,7.6L15.6,6L15.9,7.1L17.6,6.8L17.1,8.6L18,9.1L15,11.5L15.4,12.6L12.3,12.2L12.3,14.8L11.7,14.8L11.7,12.2L8.6,12.6L9,11.5L6,9.1L6.9,8.6L6.4,6.8L8.1,7.1L8.4,6L10.3,7.6L9.9,4.6L11.1,5.1Z\" fill=\"#d80621\"/></svg>", "in": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 18\" preserveAspectRatio=\"none\"><rect width=\"24\" height=\"6\" fill=\"#ff9933\"/><rect y=\"6\" width=\"24\" height=\"6\" fill=\"#fff\"/><rect y=\"12\" width=\"24\" height=\"6\" fill=\"#138808\"/><circle cx=\"12\" cy=\"9\" r=\"2.3\" fill=\"none\" stroke=\"#000080\" stroke-width=\".4\"/><path d=\"M12,9L14.20,9.00\" stroke=\"#000080\" stroke-width=\".15\"/><path d=\"M12,9L14.13,9.57\" stroke=\"#000080\" stroke-width=\".15\"/><path d=\"M12,9L13.91,10.10\" stroke=\"#000080\" stroke-width=\".15\"/><path d=\"M12,9L13.56,10.56\" stroke=\"#000080\" stroke-width=\".15\"/><path d=\"M12,9L13.10,10.91\" stroke=\"#000080\" stroke-width=\".15\"/><path d=\"M12,9L12.57,11.13\" stroke=\"#000080\" stroke-width=\".15\"/><path d=\"M12,9L12.00,11.20\" stroke=\"#000080\" stroke-width=\".15\"/><path d=\"M12,9L11.43,11.13\" stroke=\"#000080\" stroke-width=\".15\"/><path d=\"M12,9L10.90,10.91\" stroke=\"#000080\" stroke-width=\".15\"/><path d=\"M12,9L10.44,10.56\" stroke=\"#000080\" stroke-width=\".15\"/><path d=\"M12,9L10.09,10.10\" stroke=\"#000080\" stroke-width=\".15\"/><path d=\"M12,9L9.87,9.57\" stroke=\"#000080\" stroke-width=\".15\"/><path d=\"M12,9L9.80,9.00\" stroke=\"#000080\" stroke-width=\".15\"/><path d=\"M12,9L9.87,8.43\" stroke=\"#000080\" stroke-width=\".15\"/><path d=\"M12,9L10.09,7.90\" stroke=\"#000080\" stroke-width=\".15\"/><path d=\"M12,9L10.44,7.44\" stroke=\"#000080\" stroke-width=\".15\"/><path d=\"M12,9L10.90,7.09\" stroke=\"#000080\" stroke-width=\".15\"/><path d=\"M12,9L11.43,6.87\" stroke=\"#000080\" stroke-width=\".15\"/><path d=\"M12,9L12.00,6.80\" stroke=\"#000080\" stroke-width=\".15\"/><path d=\"M12,9L12.57,6.87\" stroke=\"#000080\" stroke-width=\".15\"/><path d=\"M12,9L13.10,7.09\" stroke=\"#000080\" stroke-width=\".15\"/><path d=\"M12,9L13.56,7.44\" stroke=\"#000080\" stroke-width=\".15\"/><path d=\"M12,9L13.91,7.90\" stroke=\"#000080\" stroke-width=\".15\"/><path d=\"M12,9L14.13,8.43\" stroke=\"#000080\" stroke-width=\".15\"/></svg>", "kz": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 18\" preserveAspectRatio=\"none\"><rect width=\"24\" height=\"18\" fill=\"#00afca\"/><circle cx=\"12.6\" cy=\"7.4\" r=\"2.5\" fill=\"#fec50c\"/><path d=\"M15.50,7.40L16.50,7.40\" stroke=\"#fec50c\" stroke-width=\".5\"/><path d=\"M15.44,7.97L16.43,8.16\" stroke=\"#fec50c\" stroke-width=\".5\"/><path d=\"M15.28,8.51L16.20,8.89\" stroke=\"#fec50c\" stroke-width=\".5\"/><path d=\"M15.01,9.01L15.84,9.57\" stroke=\"#fec50c\" stroke-width=\".5\"/><path d=\"M14.65,9.45L15.36,10.16\" stroke=\"#fec50c\" stroke-width=\".5\"/><path d=\"M14.21,9.81L14.77,10.64\" stroke=\"#fec50c\" stroke-width=\".5\"/><path d=\"M13.71,10.08L14.09,11.00\" stroke=\"#fec50c\" stroke-width=\".5\"/><path d=\"M13.17,10.24L13.36,11.23\" stroke=\"#fec50c\" stroke-width=\".5\"/><path d=\"M12.60,10.30L12.60,11.30\" stroke=\"#fec50c\" stroke-width=\".5\"/><path d=\"M12.03,10.24L11.84,11.23\" stroke=\"#fec50c\" stroke-width=\".5\"/><path d=\"M11.49,10.08L11.11,11.00\" stroke=\"#fec50c\" stroke-width=\".5\"/><path d=\"M10.99,9.81L10.43,10.64\" stroke=\"#fec50c\" stroke-width=\".5\"/><path d=\"M10.55,9.45L9.84,10.16\" stroke=\"#fec50c\" stroke-width=\".5\"/><path d=\"M10.19,9.01L9.36,9.57\" stroke=\"#fec50c\" stroke-width=\".5\"/><path d=\"M9.92,8.51L9.00,8.89\" stroke=\"#fec50c\" stroke-width=\".5\"/><path d=\"M9.76,7.97L8.77,8.16\" stroke=\"#fec50c\" stroke-width=\".5\"/><path d=\"M9.70,7.40L8.70,7.40\" stroke=\"#fec50c\" stroke-width=\".5\"/><path d=\"M9.76,6.83L8.77,6.64\" stroke=\"#fec50c\" stroke-width=\".5\"/><path d=\"M9.92,6.29L9.00,5.91\" stroke=\"#fec50c\" stroke-width=\".5\"/><path d=\"M10.19,5.79L9.36,5.23\" stroke=\"#fec50c\" stroke-width=\".5\"/><path d=\"M10.55,5.35L9.84,4.64\" stroke=\"#fec50c\" stroke-width=\".5\"/><path d=\"M10.99,4.99L10.43,4.16\" stroke=\"#fec50c\" stroke-width=\".5\"/><path d=\"M11.49,4.72L11.11,3.80\" stroke=\"#fec50c\" stroke-width=\".5\"/><path d=\"M12.03,4.56L11.84,3.57\" stroke=\"#fec50c\" stroke-width=\".5\"/><path d=\"M12.60,4.50L12.60,3.50\" stroke=\"#fec50c\" stroke-width=\".5\"/><path d=\"M13.17,4.56L13.36,3.57\" stroke=\"#fec50c\" stroke-width=\".5\"/><path d=\"M13.71,4.72L14.09,3.80\" stroke=\"#fec50c\" stroke-width=\".5\"/><path d=\"M14.21,4.99L14.77,4.16\" stroke=\"#fec50c\" stroke-width=\".5\"/><path d=\"M14.65,5.35L15.36,4.64\" stroke=\"#fec50c\" stroke-width=\".5\"/><path d=\"M15.01,5.79L15.84,5.23\" stroke=\"#fec50c\" stroke-width=\".5\"/><path d=\"M15.28,6.29L16.20,5.91\" stroke=\"#fec50c\" stroke-width=\".5\"/><path d=\"M15.44,6.83L16.43,6.64\" stroke=\"#fec50c\" stroke-width=\".5\"/><path d=\"M8.2,11.2Q10.5,9.6 12.6,11.4Q14.7,9.6 17,11.2Q14.8,12.6 12.6,12.2Q10.4,12.6 8.2,11.2Z\" fill=\"#fec50c\"/><rect x=\"1.3\" y=\"1\" width=\".5\" height=\"16\" fill=\"#fec50c\"/><rect x=\"2.3\" y=\"1\" width=\".5\" height=\"16\" fill=\"#fec50c\"/><path d=\"M1.55,1.50l.5,.6l-.5,.6l.5,.6\" stroke=\"#fec50c\" stroke-width=\".35\" fill=\"none\"/><path d=\"M1.55,3.10l.5,.6l-.5,.6l.5,.6\" stroke=\"#fec50c\" stroke-width=\".35\" fill=\"none\"/><path d=\"M1.55,4.70l.5,.6l-.5,.6l.5,.6\" stroke=\"#fec50c\" stroke-width=\".35\" fill=\"none\"/><path d=\"M1.55,6.30l.5,.6l-.5,.6l.5,.6\" stroke=\"#fec50c\" stroke-width=\".35\" fill=\"none\"/><path d=\"M1.55,7.90l.5,.6l-.5,.6l.5,.6\" stroke=\"#fec50c\" stroke-width=\".35\" fill=\"none\"/><path d=\"M1.55,9.50l.5,.6l-.5,.6l.5,.6\" stroke=\"#fec50c\" stroke-width=\".35\" fill=\"none\"/><path d=\"M1.55,11.10l.5,.6l-.5,.6l.5,.6\" stroke=\"#fec50c\" stroke-width=\".35\" fill=\"none\"/><path d=\"M1.55,12.70l.5,.6l-.5,.6l.5,.6\" stroke=\"#fec50c\" stroke-width=\".35\" fill=\"none\"/><path d=\"M1.55,14.30l.5,.6l-.5,.6l.5,.6\" stroke=\"#fec50c\" stroke-width=\".35\" fill=\"none\"/><path d=\"M1.55,15.90l.5,.6l-.5,.6l.5,.6\" stroke=\"#fec50c\" stroke-width=\".35\" fill=\"none\"/></svg>", "uz": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 18\" preserveAspectRatio=\"none\"><rect width=\"24\" height=\"6\" fill=\"#0099b5\"/><rect y=\"6\" width=\"24\" height=\"6\" fill=\"#fff\"/><rect y=\"12\" width=\"24\" height=\"6\" fill=\"#1eb53a\"/><rect y=\"5.7\" width=\"24\" height=\".5\" fill=\"#ce1126\"/><rect y=\"11.8\" width=\"24\" height=\".5\" fill=\"#ce1126\"/><circle cx=\"3.6\" cy=\"3\" r=\"2\" fill=\"#fff\"/><circle cx=\"4.4\" cy=\"3\" r=\"1.65\" fill=\"#0099b5\"/><polygon points=\"11.400,0.870 11.513,1.195 11.857,1.202 11.583,1.409 11.682,1.738 11.400,1.542 11.118,1.738 11.217,1.409 10.943,1.202 11.287,1.195\" fill=\"#fff\"/><polygon points=\"10.100,0.870 10.213,1.195 10.557,1.202 10.283,1.409 10.382,1.738 10.100,1.542 9.818,1.738 9.917,1.409 9.643,1.202 9.987,1.195\" fill=\"#fff\"/><polygon points=\"8.800,0.870 8.913,1.195 9.257,1.202 8.983,1.409 9.082,1.738 8.800,1.542 8.518,1.738 8.617,1.409 8.343,1.202 8.687,1.195\" fill=\"#fff\"/><polygon points=\"11.400,2.170 11.513,2.495 11.857,2.502 11.583,2.709 11.682,3.038 11.400,2.842 11.118,3.038 11.217,2.709 10.943,2.502 11.287,2.495\" fill=\"#fff\"/><polygon points=\"10.100,2.170 10.213,2.495 10.557,2.502 10.283,2.709 10.382,3.038 10.100,2.842 9.818,3.038 9.917,2.709 9.643,2.502 9.987,2.495\" fill=\"#fff\"/><polygon points=\"8.800,2.170 8.913,2.495 9.257,2.502 8.983,2.709 9.082,3.038 8.800,2.842 8.518,3.038 8.617,2.709 8.343,2.502 8.687,2.495\" fill=\"#fff\"/><polygon points=\"7.500,2.170 7.613,2.495 7.957,2.502 7.683,2.709 7.782,3.038 7.500,2.842 7.218,3.038 7.317,2.709 7.043,2.502 7.387,2.495\" fill=\"#fff\"/><polygon points=\"11.400,3.470 11.513,3.795 11.857,3.802 11.583,4.009 11.682,4.338 11.400,4.142 11.118,4.338 11.217,4.009 10.943,3.802 11.287,3.795\" fill=\"#fff\"/><polygon points=\"10.100,3.470 10.213,3.795 10.557,3.802 10.283,4.009 10.382,4.338 10.100,4.142 9.818,4.338 9.917,4.009 9.643,3.802 9.987,3.795\" fill=\"#fff\"/><polygon points=\"8.800,3.470 8.913,3.795 9.257,3.802 8.983,4.009 9.082,4.338 8.800,4.142 8.518,4.338 8.617,4.009 8.343,3.802 8.687,3.795\" fill=\"#fff\"/><polygon points=\"7.500,3.470 7.613,3.795 7.957,3.802 7.683,4.009 7.782,4.338 7.500,4.142 7.218,4.338 7.317,4.009 7.043,3.802 7.387,3.795\" fill=\"#fff\"/><polygon points=\"6.200,3.470 6.313,3.795 6.657,3.802 6.383,4.009 6.482,4.338 6.200,4.142 5.918,4.338 6.017,4.009 5.743,3.802 6.087,3.795\" fill=\"#fff\"/></svg>", "az": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 18\" preserveAspectRatio=\"none\"><rect width=\"24\" height=\"6\" fill=\"#00b5e2\"/><rect y=\"6\" width=\"24\" height=\"6\" fill=\"#ef3340\"/><rect y=\"12\" width=\"24\" height=\"6\" fill=\"#509e2f\"/><circle cx=\"11\" cy=\"9\" r=\"2.4\" fill=\"#fff\"/><circle cx=\"11.75\" cy=\"9\" r=\"1.95\" fill=\"#ef3340\"/><polygon points=\"13.900,7.850 14.120,8.469 14.713,8.187 14.431,8.780 15.050,9.000 14.431,9.220 14.713,9.813 14.120,9.531 13.900,10.150 13.680,9.531 13.087,9.813 13.369,9.220 12.750,9.000 13.369,8.780 13.087,8.187 13.680,8.469\" fill=\"#fff\"/></svg>", "eg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 18\" preserveAspectRatio=\"none\"><rect width=\"24\" height=\"6\" fill=\"#ce1126\"/><rect y=\"6\" width=\"24\" height=\"6\" fill=\"#fff\"/><rect y=\"12\" width=\"24\" height=\"6\" fill=\"#000\"/><path d=\"M12,6.6L13.4,7.6L13,11.2L12,11.8L11,11.2L10.6,7.6Z\" fill=\"#c09300\"/></svg>", "br": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 18\" preserveAspectRatio=\"none\"><rect width=\"24\" height=\"18\" fill=\"#009c3b\"/><path d=\"M12,1.8L22,9L12,16.2L2,9Z\" fill=\"#ffdf00\"/><circle cx=\"12\" cy=\"9\" r=\"3.8\" fill=\"#002776\"/><path d=\"M8.3,8.3Q12,7.1 15.7,9.7\" stroke=\"#fff\" stroke-width=\".75\" fill=\"none\"/><circle cx=\"10\" cy=\"10.2\" r=\".2\" fill=\"#fff\"/><circle cx=\"11.2\" cy=\"11.3\" r=\".2\" fill=\"#fff\"/><circle cx=\"12.4\" cy=\"10.6\" r=\".2\" fill=\"#fff\"/><circle cx=\"13.4\" cy=\"11.8\" r=\".2\" fill=\"#fff\"/><circle cx=\"12\" cy=\"12.4\" r=\".2\" fill=\"#fff\"/><circle cx=\"10.8\" cy=\"9.6\" r=\".2\" fill=\"#fff\"/><circle cx=\"14\" cy=\"10.3\" r=\".2\" fill=\"#fff\"/><circle cx=\"9.4\" cy=\"11.4\" r=\".2\" fill=\"#fff\"/><circle cx=\"12.9\" cy=\"9.6\" r=\".2\" fill=\"#fff\"/></svg>", "bi": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 18\" preserveAspectRatio=\"none\"><rect width=\"24\" height=\"18\" fill=\"#1eb53a\"/><path d=\"M0,0H24L12,9Z\" fill=\"#ce1126\"/><path d=\"M0,18H24L12,9Z\" fill=\"#ce1126\"/><path d=\"M0,0L24,18M24,0L0,18\" stroke=\"#fff\" stroke-width=\"2.6\"/><circle cx=\"12\" cy=\"9\" r=\"4.4\" fill=\"#fff\"/><polygon points=\"12.000,6.100 12.316,6.702 12.996,6.675 12.633,7.250 12.996,7.825 12.316,7.798 12.000,8.400 11.684,7.798 11.004,7.825 11.367,7.250 11.004,6.675 11.684,6.702\" fill=\"#ce1126\" stroke=\"#1eb53a\" stroke-width=\"0.25\"/><polygon points=\"10.450,8.800 10.766,9.402 11.446,9.375 11.082,9.950 11.446,10.525 10.766,10.498 10.450,11.100 10.134,10.498 9.454,10.525 9.817,9.950 9.454,9.375 10.134,9.402\" fill=\"#ce1126\" stroke=\"#1eb53a\" stroke-width=\"0.25\"/><polygon points=\"13.550,8.800 13.866,9.402 14.546,9.375 14.183,9.950 14.546,10.525 13.866,10.498 13.550,11.100 13.234,10.498 12.554,10.525 12.918,9.950 12.554,9.375 13.234,9.402\" fill=\"#ce1126\" stroke=\"#1eb53a\" stroke-width=\"0.25\"/></svg>", "ke": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 18\" preserveAspectRatio=\"none\"><rect width=\"24\" height=\"18\" fill=\"#000\"/><rect y=\"5.4\" width=\"24\" height=\"7.2\" fill=\"#fff\"/><rect y=\"6.3\" width=\"24\" height=\"5.4\" fill=\"#bb0000\"/><rect y=\"12.6\" width=\"24\" height=\"5.4\" fill=\"#006600\"/><path d=\"M9.5,3.5L14.5,14.5M14.5,3.5L9.5,14.5\" stroke=\"#fff\" stroke-width=\".5\"/><ellipse cx=\"12\" cy=\"9\" rx=\"2\" ry=\"4.6\" fill=\"#bb0000\"/><ellipse cx=\"12\" cy=\"9\" rx=\".75\" ry=\"3.9\" fill=\"#000\"/><path d=\"M10,9H14\" stroke=\"#fff\" stroke-width=\".35\"/></svg>", "kr": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 18\" preserveAspectRatio=\"none\"><rect width=\"24\" height=\"18\" fill=\"#fff\"/><g transform=\"translate(12,9) rotate(33.7)\"><circle r=\"4.3\" fill=\"#0047a0\"/><path d=\"M-4.3,0A4.3,4.3 0 0 1 4.3,0A2.15,2.15 0 0 1 0,0A2.15,2.15 0 0 0 -4.3,0Z\" fill=\"#cd2e3a\"/></g><g transform=\"translate(5.4,4.6) rotate(-56.3)\"><rect x=\"-1.6\" y=\"-1.15\" width=\"3.2\" height=\".5\" fill=\"#000\"/><rect x=\"-1.6\" y=\"-0.30\" width=\"3.2\" height=\".5\" fill=\"#000\"/><rect x=\"-1.6\" y=\"0.55\" width=\"3.2\" height=\".5\" fill=\"#000\"/></g><g transform=\"translate(18.6,4.6) rotate(56.3)\"><rect x=\"-1.6\" y=\"-1.15\" width=\"1.4\" height=\".5\" fill=\"#000\"/><rect x=\".2\" y=\"-1.15\" width=\"1.4\" height=\".5\" fill=\"#000\"/><rect x=\"-1.6\" y=\"-0.30\" width=\"3.2\" height=\".5\" fill=\"#000\"/><rect x=\"-1.6\" y=\"0.55\" width=\"1.4\" height=\".5\" fill=\"#000\"/><rect x=\".2\" y=\"0.55\" width=\"1.4\" height=\".5\" fill=\"#000\"/></g><g transform=\"translate(5.4,13.4) rotate(236.3)\"><rect x=\"-1.6\" y=\"-1.15\" width=\"3.2\" height=\".5\" fill=\"#000\"/><rect x=\"-1.6\" y=\"-0.30\" width=\"1.4\" height=\".5\" fill=\"#000\"/><rect x=\".2\" y=\"-0.30\" width=\"1.4\" height=\".5\" fill=\"#000\"/><rect x=\"-1.6\" y=\"0.55\" width=\"3.2\" height=\".5\" fill=\"#000\"/></g><g transform=\"translate(18.6,13.4) rotate(123.7)\"><rect x=\"-1.6\" y=\"-1.15\" width=\"1.4\" height=\".5\" fill=\"#000\"/><rect x=\".2\" y=\"-1.15\" width=\"1.4\" height=\".5\" fill=\"#000\"/><rect x=\"-1.6\" y=\"-0.30\" width=\"1.4\" height=\".5\" fill=\"#000\"/><rect x=\".2\" y=\"-0.30\" width=\"1.4\" height=\".5\" fill=\"#000\"/><rect x=\"-1.6\" y=\"0.55\" width=\"1.4\" height=\".5\" fill=\"#000\"/><rect x=\".2\" y=\"0.55\" width=\"1.4\" height=\".5\" fill=\"#000\"/></g></svg>", "ar": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 18\" preserveAspectRatio=\"none\"><rect width=\"24\" height=\"6\" fill=\"#74acdf\"/><rect y=\"6\" width=\"24\" height=\"6\" fill=\"#fff\"/><rect y=\"12\" width=\"24\" height=\"6\" fill=\"#74acdf\"/><circle cx=\"12\" cy=\"9\" r=\"2\" fill=\"#f6b40e\"/><path d=\"M14.30,9.00L15.00,9.00\" stroke=\"#f6b40e\" stroke-width=\".45\"/><path d=\"M14.12,9.88L14.77,10.15\" stroke=\"#f6b40e\" stroke-width=\".45\"/><path d=\"M13.63,10.63L14.12,11.12\" stroke=\"#f6b40e\" stroke-width=\".45\"/><path d=\"M12.88,11.12L13.15,11.77\" stroke=\"#f6b40e\" stroke-width=\".45\"/><path d=\"M12.00,11.30L12.00,12.00\" stroke=\"#f6b40e\" stroke-width=\".45\"/><path d=\"M11.12,11.12L10.85,11.77\" stroke=\"#f6b40e\" stroke-width=\".45\"/><path d=\"M10.37,10.63L9.88,11.12\" stroke=\"#f6b40e\" stroke-width=\".45\"/><path d=\"M9.88,9.88L9.23,10.15\" stroke=\"#f6b40e\" stroke-width=\".45\"/><path d=\"M9.70,9.00L9.00,9.00\" stroke=\"#f6b40e\" stroke-width=\".45\"/><path d=\"M9.88,8.12L9.23,7.85\" stroke=\"#f6b40e\" stroke-width=\".45\"/><path d=\"M10.37,7.37L9.88,6.88\" stroke=\"#f6b40e\" stroke-width=\".45\"/><path d=\"M11.12,6.88L10.85,6.23\" stroke=\"#f6b40e\" stroke-width=\".45\"/><path d=\"M12.00,6.70L12.00,6.00\" stroke=\"#f6b40e\" stroke-width=\".45\"/><path d=\"M12.88,6.88L13.15,6.23\" stroke=\"#f6b40e\" stroke-width=\".45\"/><path d=\"M13.63,7.37L14.12,6.88\" stroke=\"#f6b40e\" stroke-width=\".45\"/><path d=\"M14.12,8.12L14.77,7.85\" stroke=\"#f6b40e\" stroke-width=\".45\"/></svg>", "sg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 18\" preserveAspectRatio=\"none\"><rect width=\"24\" height=\"9\" fill=\"#ef3340\"/><rect y=\"9\" width=\"24\" height=\"9\" fill=\"#fff\"/><circle cx=\"4.4\" cy=\"4.5\" r=\"2.8\" fill=\"#fff\"/><circle cx=\"5.5\" cy=\"4.5\" r=\"2.5\" fill=\"#ef3340\"/><polygon points=\"7.60,2.57 7.74,2.96 8.15,2.97 7.82,3.22 7.94,3.62 7.60,3.38 7.26,3.62 7.38,3.22 7.05,2.97 7.46,2.96\" fill=\"#fff\"/><polygon points=\"8.98,3.57 9.12,3.96 9.53,3.97 9.20,4.22 9.32,4.62 8.98,4.38 8.64,4.62 8.76,4.22 8.43,3.97 8.84,3.96\" fill=\"#fff\"/><polygon points=\"8.45,5.19 8.59,5.59 9.00,5.59 8.67,5.84 8.79,6.24 8.45,6.01 8.11,6.24 8.23,5.84 7.90,5.59 8.32,5.59\" fill=\"#fff\"/><polygon points=\"6.75,5.19 6.88,5.59 7.30,5.59 6.97,5.84 7.09,6.24 6.75,6.01 6.41,6.24 6.53,5.84 6.20,5.59 6.61,5.59\" fill=\"#fff\"/><polygon points=\"6.22,3.57 6.36,3.96 6.77,3.97 6.44,4.22 6.56,4.62 6.22,4.38 5.88,4.62 6.00,4.22 5.67,3.97 6.08,3.96\" fill=\"#fff\"/></svg>", "qa": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 18\" preserveAspectRatio=\"none\"><rect width=\"24\" height=\"18\" fill=\"#8a1538\"/><path d=\"M0,0H6L8.6,1.0L6,2.0L8.6,3.0L6,4.0L8.6,5.0L6,6.0L8.6,7.0L6,8.0L8.6,9.0L6,10.0L8.6,11.0L6,12.0L8.6,13.0L6,14.0L8.6,15.0L6,16.0L8.6,17.0L6,18.0H0Z\" fill=\"#fff\"/></svg>", "au-union": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 18\" preserveAspectRatio=\"none\"><rect width=\"24\" height=\"18\" fill=\"#348f41\"/><circle cx=\"12\" cy=\"9\" r=\"4.2\" fill=\"#fff\"/><path d=\"M16.30,9.00L16.90,9.00\" stroke=\"#fff\" stroke-width=\".35\"/><path d=\"M16.15,10.11L16.73,10.27\" stroke=\"#fff\" stroke-width=\".35\"/><path d=\"M15.72,11.15L16.24,11.45\" stroke=\"#fff\" stroke-width=\".35\"/><path d=\"M15.04,12.04L15.46,12.46\" stroke=\"#fff\" stroke-width=\".35\"/><path d=\"M14.15,12.72L14.45,13.24\" stroke=\"#fff\" stroke-width=\".35\"/><path d=\"M13.11,13.15L13.27,13.73\" stroke=\"#fff\" stroke-width=\".35\"/><path d=\"M12.00,13.30L12.00,13.90\" stroke=\"#fff\" stroke-width=\".35\"/><path d=\"M10.89,13.15L10.73,13.73\" stroke=\"#fff\" stroke-width=\".35\"/><path d=\"M9.85,12.72L9.55,13.24\" stroke=\"#fff\" stroke-width=\".35\"/><path d=\"M8.96,12.04L8.54,12.46\" stroke=\"#fff\" stroke-width=\".35\"/><path d=\"M8.28,11.15L7.76,11.45\" stroke=\"#fff\" stroke-width=\".35\"/><path d=\"M7.85,10.11L7.27,10.27\" stroke=\"#fff\" stroke-width=\".35\"/><path d=\"M7.70,9.00L7.10,9.00\" stroke=\"#fff\" stroke-width=\".35\"/><path d=\"M7.85,7.89L7.27,7.73\" stroke=\"#fff\" stroke-width=\".35\"/><path d=\"M8.28,6.85L7.76,6.55\" stroke=\"#fff\" stroke-width=\".35\"/><path d=\"M8.96,5.96L8.54,5.54\" stroke=\"#fff\" stroke-width=\".35\"/><path d=\"M9.85,5.28L9.55,4.76\" stroke=\"#fff\" stroke-width=\".35\"/><path d=\"M10.89,4.85L10.73,4.27\" stroke=\"#fff\" stroke-width=\".35\"/><path d=\"M12.00,4.70L12.00,4.10\" stroke=\"#fff\" stroke-width=\".35\"/><path d=\"M13.11,4.85L13.27,4.27\" stroke=\"#fff\" stroke-width=\".35\"/><path d=\"M14.15,5.28L14.45,4.76\" stroke=\"#fff\" stroke-width=\".35\"/><path d=\"M15.04,5.96L15.46,5.54\" stroke=\"#fff\" stroke-width=\".35\"/><path d=\"M15.72,6.85L16.24,6.55\" stroke=\"#fff\" stroke-width=\".35\"/><path d=\"M16.15,7.89L16.73,7.73\" stroke=\"#fff\" stroke-width=\".35\"/><polygon points=\"10.22,6.52 11.14,6.36 11.95,6.52 12.60,6.90 13.46,6.95 13.84,7.60 14.11,8.30 14.65,8.68 14.22,9.22 13.68,9.92 13.46,10.57 12.92,11.38 12.22,11.65 11.79,11.00 11.52,10.03 11.41,9.22 10.98,8.79 10.06,8.79 9.41,8.30 9.25,7.76 9.68,7.06\" fill=\"#348f41\"/><ellipse cx=\"14.22\" cy=\"10.57\" rx=\".25\" ry=\".55\" fill=\"#348f41\"/><polygon points=\"12.000,2.060 12.080,2.290 12.323,2.295 12.129,2.442 12.200,2.675 12.000,2.536 11.800,2.675 11.871,2.442 11.677,2.295 11.920,2.290\" fill=\"#d4af37\"/><polygon points=\"12.752,2.103 12.832,2.333 13.076,2.338 12.882,2.485 12.952,2.718 12.752,2.579 12.552,2.718 12.623,2.485 12.429,2.338 12.672,2.333\" fill=\"#d4af37\"/><polygon points=\"13.495,2.232 13.575,2.461 13.818,2.466 13.624,2.614 13.695,2.847 13.495,2.708 13.295,2.847 13.366,2.614 13.172,2.466 13.415,2.461\" fill=\"#d4af37\"/><polygon points=\"14.218,2.444 14.298,2.674 14.541,2.679 14.347,2.826 14.418,3.059 14.218,2.920 14.018,3.059 14.089,2.826 13.895,2.679 14.138,2.674\" fill=\"#d4af37\"/><polygon points=\"14.912,2.737 14.992,2.967 15.235,2.972 15.041,3.119 15.112,3.352 14.912,3.213 14.712,3.352 14.783,3.119 14.589,2.972 14.832,2.967\" fill=\"#d4af37\"/><polygon points=\"15.568,3.108 15.648,3.338 15.892,3.343 15.698,3.490 15.768,3.723 15.568,3.584 15.368,3.723 15.439,3.490 15.245,3.343 15.488,3.338\" fill=\"#d4af37\"/><polygon points=\"16.178,3.551 16.258,3.781 16.501,3.786 16.307,3.933 16.378,4.166 16.178,4.027 15.978,4.166 16.049,3.933 15.855,3.786 16.098,3.781\" fill=\"#d4af37\"/><polygon points=\"16.733,4.060 16.813,4.290 17.056,4.295 16.862,4.442 16.933,4.675 16.733,4.536 16.533,4.675 16.604,4.442 16.410,4.295 16.653,4.290\" fill=\"#d4af37\"/><polygon points=\"17.227,4.630 17.306,4.860 17.550,4.865 17.356,5.012 17.426,5.245 17.227,5.106 17.027,5.245 17.097,5.012 16.903,4.865 17.147,4.860\" fill=\"#d4af37\"/><polygon points=\"17.652,5.252 17.732,5.482 17.975,5.487 17.781,5.634 17.852,5.867 17.652,5.728 17.452,5.867 17.523,5.634 17.329,5.487 17.572,5.482\" fill=\"#d4af37\"/><polygon points=\"18.004,5.918 18.084,6.148 18.327,6.153 18.133,6.300 18.203,6.533 18.004,6.394 17.804,6.533 17.874,6.300 17.680,6.153 17.924,6.148\" fill=\"#d4af37\"/><polygon points=\"18.277,6.620 18.357,6.850 18.600,6.855 18.406,7.003 18.477,7.236 18.277,7.096 18.077,7.236 18.148,7.003 17.954,6.855 18.197,6.850\" fill=\"#d4af37\"/><polygon points=\"18.469,7.349 18.548,7.579 18.792,7.584 18.598,7.731 18.668,7.964 18.469,7.825 18.269,7.964 18.339,7.731 18.145,7.584 18.389,7.579\" fill=\"#d4af37\"/><polygon points=\"18.576,8.095 18.656,8.325 18.899,8.330 18.705,8.477 18.776,8.710 18.576,8.571 18.376,8.710 18.446,8.477 18.252,8.330 18.496,8.325\" fill=\"#d4af37\"/><polygon points=\"18.597,8.848 18.677,9.078 18.921,9.083 18.727,9.230 18.797,9.464 18.597,9.324 18.397,9.464 18.468,9.230 18.274,9.083 18.517,9.078\" fill=\"#d4af37\"/><polygon points=\"18.533,9.599 18.613,9.829 18.856,9.834 18.662,9.981 18.733,10.214 18.533,10.075 18.333,10.214 18.403,9.981 18.209,9.834 18.453,9.829\" fill=\"#d4af37\"/><polygon points=\"18.383,10.338 18.463,10.568 18.707,10.573 18.513,10.720 18.583,10.953 18.383,10.814 18.183,10.953 18.254,10.720 18.060,10.573 18.303,10.568\" fill=\"#d4af37\"/><polygon points=\"18.150,11.055 18.230,11.285 18.474,11.289 18.280,11.437 18.350,11.670 18.150,11.531 17.950,11.670 18.021,11.437 17.827,11.289 18.070,11.285\" fill=\"#d4af37\"/><polygon points=\"17.837,11.740 17.917,11.970 18.161,11.975 17.967,12.122 18.037,12.355 17.837,12.216 17.637,12.355 17.708,12.122 17.514,11.975 17.757,11.970\" fill=\"#d4af37\"/><polygon points=\"17.448,12.385 17.528,12.615 17.771,12.620 17.577,12.767 17.648,13.000 17.448,12.861 17.248,13.000 17.319,12.767 17.125,12.620 17.368,12.615\" fill=\"#d4af37\"/><polygon points=\"16.988,12.982 17.068,13.212 17.311,13.217 17.117,13.364 17.188,13.597 16.988,13.458 16.788,13.597 16.859,13.364 16.665,13.217 16.908,13.212\" fill=\"#d4af37\"/><polygon points=\"16.463,13.522 16.543,13.752 16.786,13.757 16.592,13.905 16.663,14.138 16.463,13.998 16.263,14.138 16.333,13.905 16.139,13.757 16.383,13.752\" fill=\"#d4af37\"/><polygon points=\"15.879,14.000 15.959,14.229 16.203,14.234 16.009,14.382 16.079,14.615 15.879,14.476 15.680,14.615 15.750,14.382 15.556,14.234 15.799,14.229\" fill=\"#d4af37\"/><polygon points=\"15.245,14.407 15.325,14.637 15.569,14.642 15.375,14.789 15.445,15.022 15.245,14.883 15.046,15.022 15.116,14.789 14.922,14.642 15.165,14.637\" fill=\"#d4af37\"/><polygon points=\"14.569,14.739 14.649,14.969 14.893,14.974 14.699,15.121 14.769,15.354 14.569,15.215 14.369,15.354 14.440,15.121 14.246,14.974 14.489,14.969\" fill=\"#d4af37\"/><polygon points=\"13.859,14.993 13.939,15.223 14.183,15.228 13.989,15.375 14.059,15.608 13.859,15.469 13.660,15.608 13.730,15.375 13.536,15.228 13.779,15.223\" fill=\"#d4af37\"/><polygon points=\"13.125,15.163 13.205,15.393 13.449,15.398 13.255,15.545 13.325,15.778 13.125,15.639 12.926,15.778 12.996,15.545 12.802,15.398 13.046,15.393\" fill=\"#d4af37\"/><polygon points=\"12.377,15.249 12.457,15.479 12.700,15.484 12.506,15.631 12.577,15.864 12.377,15.725 12.177,15.864 12.247,15.631 12.053,15.484 12.297,15.479\" fill=\"#d4af37\"/><polygon points=\"11.623,15.249 11.703,15.479 11.947,15.484 11.753,15.631 11.823,15.864 11.623,15.725 11.423,15.864 11.494,15.631 11.300,15.484 11.543,15.479\" fill=\"#d4af37\"/><polygon points=\"10.875,15.163 10.954,15.393 11.198,15.398 11.004,15.545 11.074,15.778 10.875,15.639 10.675,15.778 10.745,15.545 10.551,15.398 10.795,15.393\" fill=\"#d4af37\"/><polygon points=\"10.141,14.993 10.221,15.223 10.464,15.228 10.270,15.375 10.340,15.608 10.141,15.469 9.941,15.608 10.011,15.375 9.817,15.228 10.061,15.223\" fill=\"#d4af37\"/><polygon points=\"9.431,14.739 9.511,14.969 9.754,14.974 9.560,15.121 9.631,15.354 9.431,15.215 9.231,15.354 9.301,15.121 9.107,14.974 9.351,14.969\" fill=\"#d4af37\"/><polygon points=\"8.755,14.407 8.835,14.637 9.078,14.642 8.884,14.789 8.954,15.022 8.755,14.883 8.555,15.022 8.625,14.789 8.431,14.642 8.675,14.637\" fill=\"#d4af37\"/><polygon points=\"8.121,14.000 8.201,14.229 8.444,14.234 8.250,14.382 8.320,14.615 8.121,14.476 7.921,14.615 7.991,14.382 7.797,14.234 8.041,14.229\" fill=\"#d4af37\"/><polygon points=\"7.537,13.522 7.617,13.752 7.861,13.757 7.667,13.905 7.737,14.138 7.537,13.998 7.337,14.138 7.408,13.905 7.214,13.757 7.457,13.752\" fill=\"#d4af37\"/><polygon points=\"7.012,12.982 7.092,13.212 7.335,13.217 7.141,13.364 7.212,13.597 7.012,13.458 6.812,13.597 6.883,13.364 6.689,13.217 6.932,13.212\" fill=\"#d4af37\"/><polygon points=\"6.552,12.385 6.632,12.615 6.875,12.620 6.681,12.767 6.752,13.000 6.552,12.861 6.352,13.000 6.423,12.767 6.229,12.620 6.472,12.615\" fill=\"#d4af37\"/><polygon points=\"6.163,11.740 6.243,11.970 6.486,11.975 6.292,12.122 6.363,12.355 6.163,12.216 5.963,12.355 6.033,12.122 5.839,11.975 6.083,11.970\" fill=\"#d4af37\"/><polygon points=\"5.850,11.055 5.930,11.285 6.173,11.289 5.979,11.437 6.050,11.670 5.850,11.531 5.650,11.670 5.720,11.437 5.526,11.289 5.770,11.285\" fill=\"#d4af37\"/><polygon points=\"5.617,10.338 5.697,10.568 5.940,10.573 5.746,10.720 5.817,10.953 5.617,10.814 5.417,10.953 5.487,10.720 5.293,10.573 5.537,10.568\" fill=\"#d4af37\"/><polygon points=\"5.467,9.599 5.547,9.829 5.791,9.834 5.597,9.981 5.667,10.214 5.467,10.075 5.267,10.214 5.338,9.981 5.144,9.834 5.387,9.829\" fill=\"#d4af37\"/><polygon points=\"5.403,8.848 5.483,9.078 5.726,9.083 5.532,9.230 5.603,9.464 5.403,9.324 5.203,9.464 5.273,9.230 5.079,9.083 5.323,9.078\" fill=\"#d4af37\"/><polygon points=\"5.424,8.095 5.504,8.325 5.748,8.330 5.554,8.477 5.624,8.710 5.424,8.571 5.224,8.710 5.295,8.477 5.101,8.330 5.344,8.325\" fill=\"#d4af37\"/><polygon points=\"5.531,7.349 5.611,7.579 5.855,7.584 5.661,7.731 5.731,7.964 5.531,7.825 5.332,7.964 5.402,7.731 5.208,7.584 5.452,7.579\" fill=\"#d4af37\"/><polygon points=\"5.723,6.620 5.803,6.850 6.046,6.855 5.852,7.003 5.923,7.236 5.723,7.096 5.523,7.236 5.594,7.003 5.400,6.855 5.643,6.850\" fill=\"#d4af37\"/><polygon points=\"5.996,5.918 6.076,6.148 6.320,6.153 6.126,6.300 6.196,6.533 5.996,6.394 5.797,6.533 5.867,6.300 5.673,6.153 5.916,6.148\" fill=\"#d4af37\"/><polygon points=\"6.348,5.252 6.428,5.482 6.671,5.487 6.477,5.634 6.548,5.867 6.348,5.728 6.148,5.867 6.219,5.634 6.025,5.487 6.268,5.482\" fill=\"#d4af37\"/><polygon points=\"6.773,4.630 6.853,4.860 7.097,4.865 6.903,5.012 6.973,5.245 6.773,5.106 6.574,5.245 6.644,5.012 6.450,4.865 6.694,4.860\" fill=\"#d4af37\"/><polygon points=\"7.267,4.060 7.347,4.290 7.590,4.295 7.396,4.442 7.467,4.675 7.267,4.536 7.067,4.675 7.138,4.442 6.944,4.295 7.187,4.290\" fill=\"#d4af37\"/><polygon points=\"7.822,3.551 7.902,3.781 8.145,3.786 7.951,3.933 8.022,4.166 7.822,4.027 7.622,4.166 7.693,3.933 7.499,3.786 7.742,3.781\" fill=\"#d4af37\"/><polygon points=\"8.432,3.108 8.512,3.338 8.755,3.343 8.561,3.490 8.632,3.723 8.432,3.584 8.232,3.723 8.302,3.490 8.108,3.343 8.352,3.338\" fill=\"#d4af37\"/><polygon points=\"9.088,2.737 9.168,2.967 9.411,2.972 9.217,3.119 9.288,3.352 9.088,3.213 8.888,3.352 8.959,3.119 8.765,2.972 9.008,2.967\" fill=\"#d4af37\"/><polygon points=\"9.782,2.444 9.862,2.674 10.105,2.679 9.911,2.826 9.982,3.059 9.782,2.920 9.582,3.059 9.653,2.826 9.459,2.679 9.702,2.674\" fill=\"#d4af37\"/><polygon points=\"10.505,2.232 10.585,2.461 10.828,2.466 10.634,2.614 10.705,2.847 10.505,2.708 10.305,2.847 10.376,2.614 10.182,2.466 10.425,2.461\" fill=\"#d4af37\"/><polygon points=\"11.248,2.103 11.328,2.333 11.571,2.338 11.377,2.485 11.448,2.718 11.248,2.579 11.048,2.718 11.118,2.485 10.924,2.338 11.168,2.333\" fill=\"#d4af37\"/></svg>"};
+  var FLAG = function (c) { return FLAGS[c] ? "data:image/svg+xml," + encodeURIComponent(FLAGS[c]) : ""; };
+  var STORE = "radar-g20-miami-posizioni";
+
+  var ph = document.getElementById("ph"), card = document.getElementById("card"), pick = document.getElementById("pick");
+  var listEl = document.getElementById("list");
+  var qs = new URLSearchParams(location.search);
+
+  function age(dmy) {
+    var p = dmy.split("/"), b = new Date(+p[2], +p[1] - 1, +p[0]);
+    var a = REF.getFullYear() - b.getFullYear();
+    if (REF < new Date(REF.getFullYear(), b.getMonth(), b.getDate())) a--;
+    return a;
+  }
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+
+  Promise.all([R.loadCSV("../data/leader.csv"), R.loadCSV("../data/posizioni.csv")]).then(function (res) {
+    var leaders = res[0].map(function (d) { d.eta = age(d.nascita); return d; });
+    var byKey = {}; leaders.forEach(function (d) { byKey[d.chiave] = d; });
+    var points = res[1].map(function (d) { return { id: +d.punto, x: R.num(d.x), y: R.num(d.y), leader: d.leader || "" }; });
+
+    var edit = qs.has("modifica") || !points.some(function (p) { return byKey[p.leader]; });
+    if (edit) {
+      try { var saved = JSON.parse(localStorage.getItem(STORE) || "null"); if (saved && saved.length) points = saved; } catch (e) {}
+    }
+    var active = null;
+
+    function save() { try { localStorage.setItem(STORE, JSON.stringify(points)); } catch (e) {} }
+    function pointOf(key) { return points.find(function (p) { return p.leader === key; }); }
+
+    // ---------- disegno ----------
+    var img = document.getElementById("photo"), fx = d3.select("#fx");
+    // raggio del cerchio in pixel della foto originale: i volti in fondo sono più piccoli
+    function rad(p) { return 24 + 0.045 * p.y; }
+
+    function render() {
+      ph.classList.toggle("is-edit", edit);
+      document.getElementById("ed").hidden = !edit;
+      d3.select(ph).selectAll(".pin, .hot").remove();
+      off();
+      var vis = edit ? points : points.filter(function (p) { return byKey[p.leader]; });
+      vis.forEach(function (p) {
+        var L = byKey[p.leader];
+        var b = document.createElement("button");
+        b.type = "button";
+        b.style.left = (p.x / IMG_W * 100) + "%";
+        b._p = p;
+        if (edit) {
+          b.className = "pin" + (L ? " is-done" : "");
+          b.innerHTML = '<span class="n">' + (L ? esc(L.nome.split(" ").slice(-1)[0]) : p.id) + "</span>";
+          b.setAttribute("aria-label", L ? "Punto " + p.id + ": " + L.nome : "Punto " + p.id + ", da assegnare");
+          b.addEventListener("click", function (e) { e.stopPropagation(); openPick(p, b); });
+          b.addEventListener("mouseenter", function () { if (!pick.classList.contains("is-on")) ringOnly(p); });
+          b.addEventListener("mouseleave", function () { if (!pick.classList.contains("is-on")) off(); });
+        } else {
+          b.className = "hot";
+          b.setAttribute("aria-label", L.nome + ", " + L.incarico + ", " + L.eta + " anni");
+          b.addEventListener("focus", function () { on(p); });
+          b.addEventListener("blur", function () { off(); });
+          b.addEventListener("click", function (e) { e.stopPropagation(); on(p); });
+        }
+        ph.insertBefore(b, document.getElementById("fx"));
+      });
+      layout();
+      renderList();
+      var n = points.filter(function (p) { return byKey[p.leader]; }).length;
+      document.getElementById("count").textContent = n + " di " + leaders.length + " leader assegnati";
+      document.getElementById("btnView").textContent = edit ? "Vedi come apparirà" : "Torna alla modifica";
+      R.scheduleHeight();
+    }
+    // posizioni in pixel: la foto si ridimensiona, il tappeto sotto ha altezza fissa
+    function layout() {
+      var k = img.offsetWidth / IMG_W;
+      d3.select(ph).selectAll(".pin, .hot").each(function () {
+        var p = this._p, d = Math.max(24, rad(p) * 1.6 * k);
+        this.style.top = Math.round((this.classList.contains("pin") ? p.y - rad(p) - 4 : p.y) * k) + "px";
+        if (this.classList.contains("hot")) { this.style.width = d + "px"; this.style.height = d + "px"; }
+      });
+      if (active) on(active);
+    }
+
+    function renderList() {
+      if (!listEl) return;
+      listEl.innerHTML = "";
+      leaders.forEach(function (L) {
+        var p = pointOf(L.chiave);
+        var li = document.createElement("li"), b = document.createElement("button");
+        b.type = "button";
+        b.innerHTML = '<img class="flag" alt="" src="' + FLAG(L.bandiera) + '">' + esc(L.nome);
+        if (!p) b.classList.add("is-missing");
+        b._key = L.chiave;
+        if (p) {
+          b.addEventListener("mouseenter", function () { if (!edit) on(p); });
+          b.addEventListener("mouseleave", function () { if (!edit) off(); });
+          b.addEventListener("focus", function () { if (!edit) on(p); });
+          b.addEventListener("blur", function () { if (!edit) off(); });
+          b.addEventListener("click", function (e) { e.stopPropagation(); if (!edit) on(p); });
+        }
+        li.appendChild(b); listEl.appendChild(li);
+      });
+      // nella versione pubblicata restano in elenco solo i leader collocati
+      if (!edit) Array.prototype.forEach.call(listEl.querySelectorAll(".is-missing"), function (b) { b.parentNode.remove(); });
+    }
+
+    // ---------- cerchio sul volto, filo, etichetta sul tappeto ----------
+    function on(p) {
+      var L = byKey[p.leader]; if (!L) return;
+      active = p;
+      ph.classList.add("has-on");
+      card.innerHTML =
+        '<div class="card__c"><img class="flag" alt="Bandiera: ' + esc(L.paese) + '" src="' + FLAG(L.bandiera) + '">' +
+          esc(L.paese) + '<span class="dot">·</span>' + L.eta + " anni</div>" +
+        '<div class="card__n">' + esc(L.nome) + "</div>" +
+        '<div class="card__r">' + esc(L.incarico) + "</div>";
+      card.classList.add("is-on");
+
+      var W = ph.clientWidth, H = ph.clientHeight, k = img.offsetWidth / IMG_W;
+      var cx = p.x * k, cy = p.y * k, r = Math.max(13, rad(p) * k);
+      // etichetta allineata al volto, dentro i margini del tappeto
+      var cw = card.offsetWidth, pad = 14;
+      var left = Math.max(pad, Math.min(W - cw - pad, cx - cw / 2));
+      card.style.left = Math.round(left) + "px";
+      var cardTop = H - 12 - card.offsetHeight;
+      var wx = Math.max(left + 8, Math.min(left + cw - 8, cx));  // il filo scende sul bordo dell'etichetta
+      var wy = cardTop - 6;
+
+      fx.attr("width", W).attr("height", H).attr("viewBox", "0 0 " + W + " " + H);
+      var veil = "M0,0H" + W + "V" + H + "H0Z M" + (cx - r) + "," + cy +
+        "a" + r + "," + r + " 0 1,0 " + 2 * r + ",0a" + r + "," + r + " 0 1,0 " + -2 * r + ",0Z";
+      fx.selectAll(".veil").data([0]).join("path").attr("class", "veil").attr("d", veil);
+      // filo: scende dal cerchio, poi piega verso l'etichetta
+      var y0 = cy + r, bend = Math.max(y0 + 10, wy - 22);
+      var wire = "M" + cx + "," + y0 + "V" + bend + "L" + wx + "," + wy;
+      fx.selectAll(".wire").data([0]).join("path").attr("class", "wire").attr("fill", "none").attr("d", wire);
+      fx.selectAll(".knot").data([0]).join("circle").attr("class", "knot").attr("r", 2.5).attr("cx", wx).attr("cy", wy);
+      var ring = fx.selectAll(".ring").data([0]).join("circle").attr("class", "ring").attr("cx", cx).attr("cy", cy);
+      if (!R.reduced) ring.attr("r", r * 1.25).transition().duration(220).ease(d3.easeCubicOut).attr("r", r);
+      else ring.attr("r", r);
+      fx.selectAll(".ring, .wire, .knot").style("display", null);
+    }
+    function ringOnly(p) {
+      var k = img.offsetWidth / IMG_W, r = Math.max(13, rad(p) * k);
+      fx.attr("width", ph.clientWidth).attr("height", ph.clientHeight);
+      fx.selectAll(".ring").data([0]).join("circle").attr("class", "ring").attr("cx", p.x * k).attr("cy", p.y * k).attr("r", r).style("display", null);
+    }
+    function off() {
+      active = null;
+      ph.classList.remove("has-on");
+      card.classList.remove("is-on");
+      fx.selectAll(".ring, .wire, .knot").style("display", "none");
+    }
+    function place(el, p) {      // pannellino della modalità redazione
+      var W = ph.clientWidth, k = img.offsetWidth / IMG_W;
+      var x = p.x * k, y = p.y * k;
+      var cw = el.offsetWidth, ch = el.offsetHeight, gap = 16;
+      var left = Math.max(0, Math.min(W - cw, x - cw / 2));
+      var top = y + rad(p) * k + gap;
+      el.style.left = "0"; el.style.top = "0";
+      el.style.transform = "translate(" + Math.round(left) + "px," + Math.round(top) + "px)";
+    }
+
+    // ---------- modalità redazione ----------
+    function openPick(p) {
+      off();
+      d3.select(ph).selectAll(".pin").classed("is-on", function () { return this._p === p; });
+      ringOnly(p);
+      var opts = '<option value="">— nessun nome (non compare) —</option>' + leaders.map(function (L) {
+        var q = pointOf(L.chiave), taken = q && q !== p;
+        return '<option value="' + L.chiave + '"' + (p.leader === L.chiave ? " selected" : "") + ">" +
+          esc(L.nome) + (taken ? " (ora sul punto " + q.id + ")" : "") + "</option>";
+      }).join("");
+      pick.innerHTML = "<b>Punto " + p.id + "</b><select>" + opts + '</select><div class="row"><button type="button" class="ghost" data-a="del">Elimina punto</button><button type="button" data-a="ok">Chiudi</button></div>';
+      pick.classList.add("is-on");
+      place(pick, p);
+      var sel = pick.querySelector("select");
+      sel.addEventListener("change", function () {
+        var k = sel.value;
+        points.forEach(function (q) { if (k && q.leader === k) q.leader = ""; });
+        p.leader = k; save(); closePick(); render();
+      });
+      pick.querySelector('[data-a="del"]').addEventListener("click", function () {
+        points = points.filter(function (q) { return q !== p; }); save(); closePick(); render();
+      });
+      pick.querySelector('[data-a="ok"]').addEventListener("click", closePick);
+      sel.focus();
+    }
+    function closePick() {
+      pick.classList.remove("is-on");
+      off();
+      d3.select(ph).selectAll(".pin").classed("is-on", false);
+    }
+    pick.addEventListener("click", function (e) { e.stopPropagation(); });
+    ph.addEventListener("click", function (e) {
+      if (!edit) { off(); return; }
+      if (pick.classList.contains("is-on")) { closePick(); return; }
+      var r = img.getBoundingClientRect();
+      if (e.clientY > r.bottom) return;
+      var p = { id: d3.max(points, function (q) { return q.id; }) + 1 || 1,
+        x: Math.round((e.clientX - r.left) / r.width * IMG_W), y: Math.round((e.clientY - r.top) / r.height * IMG_H), leader: "" };
+      points.push(p); save(); render();
+      openPick(p);
+    });
+
+    function csv() {
+      return "punto;x;y;leader\n" + points.map(function (p) { return [p.id, p.x, p.y, p.leader].join(";"); }).join("\n") + "\n";
+    }
+    document.getElementById("btnCsv").addEventListener("click", function () {
+      var ta = document.getElementById("csvOut");
+      ta.value = csv(); ta.style.display = "block"; ta.select();
+      var done = function () { document.getElementById("btnCsv").textContent = "Copiato"; };
+      if (navigator.clipboard) navigator.clipboard.writeText(ta.value).then(done, function () { try { document.execCommand("copy"); done(); } catch (e) {} });
+      else { try { document.execCommand("copy"); done(); } catch (e) {} }
+      R.scheduleHeight();
+    });
+    document.getElementById("btnReset").addEventListener("click", function () {
+      points.forEach(function (p) { p.leader = ""; }); save(); render();
+    });
+    document.getElementById("btnView").addEventListener("click", function () {
+      edit = !edit; closePick(); off(); render();
+      document.getElementById("ed").hidden = false;   // la barra resta per poter tornare indietro
+    });
+
+    // il volto più vicino al puntatore (le zone dei volti vicini si sovrapporrebbero, soprattutto su mobile)
+    function nearest(e) {
+      var r = img.getBoundingClientRect();
+      if (e.clientY > r.bottom) return null;
+      var k = r.width / IMG_W, mx = (e.clientX - r.left) / k, my = (e.clientY - r.top) / k;
+      var best = null, bd = Infinity;
+      points.forEach(function (p) {
+        if (!byKey[p.leader]) return;
+        var d = Math.hypot(p.x - mx, p.y - my) / rad(p);
+        if (d < bd) { bd = d; best = p; }
+      });
+      return bd < 1.15 ? best : null;
+    }
+    img.addEventListener("pointermove", function (e) {
+      if (edit || e.pointerType === "touch") return;
+      var p = nearest(e);
+      if (p !== active) { p ? on(p) : off(); }
+      img.style.cursor = p ? "pointer" : "default";
+    });
+    img.addEventListener("pointerleave", function (e) { if (!edit && e.pointerType !== "touch") off(); });
+    var lastPointer = "mouse";
+    img.addEventListener("pointerdown", function (e) { lastPointer = e.pointerType || "mouse"; });
+    img.addEventListener("click", function (e) {
+      if (edit) return;
+      e.stopPropagation();
+      var p = nearest(e);
+      if (!p) { off(); return; }
+      if (lastPointer === "touch" && p === active) off(); else on(p);
+    });
+    R.dismissOutside(ph, function () { if (!edit) off(); });
+    window.addEventListener("resize", layout);
+    if (!img.complete) img.addEventListener("load", layout);
+    render();
+  }).catch(function (err) { R.fail(document.querySelector(".radar"), err); });
+})();
+</script>
+</body>
+</html>
